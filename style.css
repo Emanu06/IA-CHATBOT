@@ -1,0 +1,197 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0f1c, #1b2845);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Container principal */
+.chat-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 25px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 1s ease-in-out;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chat-container h1 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    text-align: center;
+    background: linear-gradient(90deg, #4cc9f0, #4361ee, #7209b7);
+    background-clip: text;              
+    -webkit-background-clip: text;      
+    color: transparent;                 
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* Caixa de chat */
+.chat-box {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    height: 350px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.05);
+    scrollbar-width: thin;
+    scrollbar-color: #4cc9f0 transparent;
+}
+
+/* Scrollbar customizada */
+.chat-box::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+    background: #4cc9f0;
+    border-radius: 10px;
+}
+.chat-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Mensagens */
+.message {
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    max-width: 80%;
+    animation: slideUp 0.3s ease-in-out;
+}
+
+.user-message {
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    align-self: flex-end;
+    margin-left: auto;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.4);
+}
+
+.bot-message {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    align-self: flex-start;
+    margin-right: auto;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+}
+
+/* Formulário */
+#chat-form {
+    display: flex;
+    gap: 10px;
+}
+
+#user-input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+#user-input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 10px rgba(76, 201, 240, 0.6);
+}
+
+/* Botão */
+button {
+    background: linear-gradient(135deg, #4cc9f0, #4361ee);
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #4895ef, #3a0ca3);
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(72, 149, 239, 0.4);
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .chat-container {
+        padding: 15px;
+    }
+    .chat-box {
+        height: 300px;
+    }
+    h1 {
+        font-size: 1.4rem;
+    }
+}
+
+.typing-indicator {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #fff;
+    max-width: fit-content;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.typing-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background-color: #fff;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite;
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0.8); }
+    40% { transform: scale(1.2); }
+}
